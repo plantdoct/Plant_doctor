@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "717498649529",
+    "project_id": "plant-analyzer-f67c2",
+    "storage_bucket": "plant-analyzer-f67c2.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:717498649529:android:034657e4baff6fce13c468",
+        "android_client_info": {
+          "package_name": "com.plant_analyzer.plant_analyzer"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA4TWS8m_Rm9HPRuMO56ZF5qtMxaFnh_jM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

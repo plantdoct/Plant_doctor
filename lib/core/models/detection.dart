@@ -1,5 +1,5 @@
 import 'package:hive/hive.dart';
-import 'package:plant_analyzer/core/models/prediction.dart';
+import 'package:plant_doctor/core/models/prediction.dart';
 import 'package:uuid/uuid.dart';
 
 part 'detection.g.dart';
@@ -25,19 +25,25 @@ class Detection extends HiveObject {
   }) : id = const Uuid().v4();
 
   String get plantName {
-    if (predictions.isEmpty) return 'Unknown';
+    if (predictions.isEmpty) return '';
     return predictions.first.label.split('___').first.replaceAll('_', ' ');
   }
 
   String get diseaseStatus {
-    if (predictions.isEmpty) return 'Unknown';
-    final parts = predictions.first.label.split('___');
-    if (parts.length < 2) return 'Unknown';
-    final disease = parts[1].replaceAll('_', ' ');
-    return disease == 'Healthy' ? 'Healthy' : disease;
+    if (predictions.isEmpty) return '';
+    if (!isValidDetection) return 'Unknown';
+    return predictions.first.label.toLowerCase().contains('healthy')
+        ? 'Healthy'
+        : 'Diseased';
   }
 
   bool get isHealthy {
-    return diseaseStatus == 'Healthy';
+    if (predictions.isEmpty) return false;
+    return predictions.first.label.toLowerCase().contains('healthy');
+  }
+
+  bool get isValidDetection {
+    if (predictions.isEmpty) return false;
+    return predictions.first.score >= 0.75;
   }
 }

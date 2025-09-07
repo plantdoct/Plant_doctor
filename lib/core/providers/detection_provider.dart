@@ -4,9 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
-import 'package:plant_analyzer/core/models/detection.dart';
-import 'package:plant_analyzer/core/services/plant_disease_classifier.dart';
-import 'package:plant_analyzer/core/services/local_storage_service.dart';
+import 'package:plant_doctor/core/models/detection.dart';
+import 'package:plant_doctor/core/services/plant_disease_classifier.dart';
+import 'package:plant_doctor/core/services/local_storage_service.dart';
 import 'package:uuid/uuid.dart';
 
 class DetectionProvider extends ChangeNotifier {
@@ -26,14 +26,20 @@ class DetectionProvider extends ChangeNotifier {
   Detection? _currentDetection;
   Detection? get currentDetection => _currentDetection;
 
+  bool _classifierInitialized = false;
+
   DetectionProvider() {
     _init();
   }
 
   Future<void> _init() async {
-    await _localStorageService.init();
-    await _classifier.initialize();
-    loadDetections();
+    try {
+      await _localStorageService.init();
+      loadDetections();
+    } catch (e) {
+      _error = e.toString();
+      notifyListeners();
+    }
   }
 
   void loadDetections() {
@@ -47,6 +53,8 @@ class DetectionProvider extends ChangeNotifier {
     notifyListeners();
 
     try {
+      await _ensureClassifierInitialized();
+
       final imageFile = await _pickAndSaveImage(source);
       if (imageFile == null) {
         _isLoading = false;
@@ -75,6 +83,17 @@ class DetectionProvider extends ChangeNotifier {
       _isLoading = false;
       notifyListeners();
       return false;
+    }
+  }
+
+  Future<void> _ensureClassifierInitialized() async {
+    if (_classifierInitialized) return;
+    try {
+      await _classifier.initialize();
+      _classifierInitialized = true;
+    } catch (e) {
+      _error = 'Model initialization failed: $e';
+      rethrow;
     }
   }
 

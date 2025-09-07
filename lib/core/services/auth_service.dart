@@ -3,7 +3,11 @@ import 'package:google_sign_in/google_sign_in.dart';
 
 class AuthService {
   final FirebaseAuth _firebaseAuth = FirebaseAuth.instance;
-  final GoogleSignIn _googleSignIn = GoogleSignIn();
+  final GoogleSignIn _googleSignIn = GoogleSignIn(
+    // Use the web client ID so Google returns an ID token on Android
+    serverClientId:
+        '717498649529-118pdhtdedjfrqv7pp8827i68m7bl5hd.apps.googleusercontent.com',
+  );
 
   Future<User?> signInWithGoogle() async {
     try {

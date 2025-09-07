@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'dart:async';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:hive_flutter/hive_flutter.dart';
@@ -13,13 +14,20 @@ import 'core/models/detection.dart';
 import 'core/models/prediction.dart';
 import 'core/providers/detection_provider.dart';
 
-void main() async {
-  WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
-  await _initHive();
-  runApp(const PlantAnalyzerApp());
+void main() {
+  runZonedGuarded(() async {
+    WidgetsFlutterBinding.ensureInitialized();
+    FlutterError.onError = (FlutterErrorDetails details) {
+      FlutterError.presentError(details);
+    };
+    await Firebase.initializeApp(
+      options: DefaultFirebaseOptions.currentPlatform,
+    );
+    await _initHive();
+    runApp(const PlantAnalyzerApp());
+  }, (Object error, StackTrace stack) {
+    debugPrint('Uncaught zone error: $error');
+  });
 }
 
 Future<void> _initHive() async {
@@ -45,7 +53,7 @@ class PlantAnalyzerApp extends StatelessWidget {
         splitScreenMode: true,
         builder: (context, child) {
           return MaterialApp(
-            title: 'Plant Analyzer',
+            title: 'Plant Doctor',
             theme: AppTheme.lightTheme,
             darkTheme: AppTheme.darkTheme,
             themeMode: ThemeMode.system,

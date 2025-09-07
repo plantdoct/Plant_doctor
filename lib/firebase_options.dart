@@ -51,7 +51,7 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyA4TWS8m_Rm9HPRuMO56ZF5qtMxaFnh_jM',
-    appId: '1:717498649529:android:034657e4baff6fce13c468',
+    appId: '1:717498649529:android:7bedad080b88a84713c468',
     messagingSenderId: '717498649529',
     projectId: 'plant-analyzer-f67c2',
     storageBucket: 'plant-analyzer-f67c2.firebasestorage.app',
@@ -59,10 +59,12 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyDYqJClNOi1kCl3vZf1Kg87dYHjgrU4Ka0',
-    appId: '1:717498649529:ios:842a787f4dc19f0a13c468',
+    appId: '1:717498649529:ios:96f9a25ae7d2452813c468',
     messagingSenderId: '717498649529',
     projectId: 'plant-analyzer-f67c2',
     storageBucket: 'plant-analyzer-f67c2.firebasestorage.app',
-    iosBundleId: 'com.example.plantAnalyzer',
+    androidClientId: '717498649529-j2esavr1akh8ghdqnved5a74anmt6blb.apps.googleusercontent.com',
+    iosClientId: '717498649529-rhfnlolkfial0q0cac0nniq3v34fmqem.apps.googleusercontent.com',
+    iosBundleId: 'com.plantdoctor.plantdoctor',
   );
 }

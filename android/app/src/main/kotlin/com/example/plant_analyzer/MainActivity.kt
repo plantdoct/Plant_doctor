@@ -1,4 +1,4 @@
-package com.plant_analyzer.plant_analyzer
+package com.plant_doctor.plant_doctor
 
 import io.flutter.embedding.android.FlutterActivity
 

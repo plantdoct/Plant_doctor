@@ -19,17 +19,26 @@ class PredictionAdapter extends TypeAdapter<Prediction> {
     return Prediction(
       label: fields[0] as String,
       score: fields[1] as double,
+      description: fields[2] as String?,
+      prevention: (fields[3] as List?)?.cast<String>(),
+      control: (fields[4] as List?)?.cast<String>(),
     );
   }
 
   @override
   void write(BinaryWriter writer, Prediction obj) {
     writer
-      ..writeByte(2)
+      ..writeByte(5)
       ..writeByte(0)
       ..write(obj.label)
       ..writeByte(1)
-      ..write(obj.score);
+      ..write(obj.score)
+      ..writeByte(2)
+      ..write(obj.description)
+      ..writeByte(3)
+      ..write(obj.prevention)
+      ..writeByte(4)
+      ..write(obj.control);
   }
 
   @override

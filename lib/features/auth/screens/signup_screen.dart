@@ -30,13 +30,13 @@ class _SignupScreenState extends State<SignupScreen>
     _fadeAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
       CurvedAnimation(parent: _animationController, curve: Curves.easeInOut),
     );
-    _slideAnimation = Tween<Offset>(
-      begin: const Offset(0, 0.3),
-      end: Offset.zero,
-    ).animate(CurvedAnimation(
-      parent: _animationController,
-      curve: Curves.easeOutCubic,
-    ));
+    _slideAnimation =
+        Tween<Offset>(begin: const Offset(0, 0.3), end: Offset.zero).animate(
+          CurvedAnimation(
+            parent: _animationController,
+            curve: Curves.easeOutCubic,
+          ),
+        );
     _animationController.forward();
   }
 
@@ -180,7 +180,7 @@ class _SignupScreenState extends State<SignupScreen>
           ),
         ),
         Text(
-          'PlantCare',
+          'Plant Doctor',
           style: GoogleFonts.inter(
             fontSize: 36.sp,
             fontWeight: FontWeight.bold,
@@ -240,10 +240,7 @@ class _SignupScreenState extends State<SignupScreen>
           decoration: BoxDecoration(
             color: AppColors.white,
             borderRadius: BorderRadius.circular(16.r),
-            border: Border.all(
-              color: AppColors.lightGrey,
-              width: 1.5,
-            ),
+            border: Border.all(color: AppColors.lightGrey, width: 1.5),
             boxShadow: [
               BoxShadow(
                 color: AppColors.black.withOpacity(0.08),
@@ -314,10 +311,7 @@ class _SignupScreenState extends State<SignupScreen>
     return Row(
       children: [
         Expanded(
-          child: Container(
-            height: 1.h,
-            color: AppColors.lightGrey,
-          ),
+          child: Container(height: 1.h, color: AppColors.lightGrey),
         ),
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 16.w),
@@ -331,10 +325,7 @@ class _SignupScreenState extends State<SignupScreen>
           ),
         ),
         Expanded(
-          child: Container(
-            height: 1.h,
-            color: AppColors.lightGrey,
-          ),
+          child: Container(height: 1.h, color: AppColors.lightGrey),
         ),
       ],
     );
@@ -383,8 +374,8 @@ class _SignupScreenState extends State<SignupScreen>
                   const LoginScreen(),
               transitionsBuilder:
                   (context, animation, secondaryAnimation, child) {
-                return FadeTransition(opacity: animation, child: child);
-              },
+                    return FadeTransition(opacity: animation, child: child);
+                  },
             ),
           );
         },

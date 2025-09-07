@@ -30,13 +30,13 @@ class _LoginScreenState extends State<LoginScreen>
     _fadeAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
       CurvedAnimation(parent: _animationController, curve: Curves.easeInOut),
     );
-    _slideAnimation = Tween<Offset>(
-      begin: const Offset(0, 0.3),
-      end: Offset.zero,
-    ).animate(CurvedAnimation(
-      parent: _animationController,
-      curve: Curves.easeOutCubic,
-    ));
+    _slideAnimation =
+        Tween<Offset>(begin: const Offset(0, 0.3), end: Offset.zero).animate(
+          CurvedAnimation(
+            parent: _animationController,
+            curve: Curves.easeOutCubic,
+          ),
+        );
     _animationController.forward();
   }
 
@@ -175,7 +175,7 @@ class _LoginScreenState extends State<LoginScreen>
           ),
         ),
         Text(
-          'PlantCare',
+          'Plant Doctor',
           style: GoogleFonts.inter(
             fontSize: 36.sp,
             fontWeight: FontWeight.bold,
@@ -256,7 +256,8 @@ class _LoginScreenState extends State<LoginScreen>
                 padding: EdgeInsets.symmetric(horizontal: 20.w),
                 child: authProvider.isLoading
                     ? const Center(
-                        child: CircularProgressIndicator(color: Colors.white))
+                        child: CircularProgressIndicator(color: Colors.white),
+                      )
                     : Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
@@ -329,7 +330,7 @@ class _LoginScreenState extends State<LoginScreen>
         _buildBenefitItem(
           Icons.sync_rounded,
           'Sync Across Devices',
-          'Access your plant care history anywhere',
+          'Access your plant doctor history anywhere',
         ),
       ],
     );
@@ -354,11 +355,7 @@ class _LoginScreenState extends State<LoginScreen>
               color: AppColors.primaryGreen.withOpacity(0.1),
               borderRadius: BorderRadius.circular(8.r),
             ),
-            child: Icon(
-              icon,
-              color: AppColors.primaryGreen,
-              size: 20.sp,
-            ),
+            child: Icon(icon, color: AppColors.primaryGreen, size: 20.sp),
           ),
           12.horizontalSpace,
           Expanded(
@@ -401,8 +398,8 @@ class _LoginScreenState extends State<LoginScreen>
                   const SignupScreen(),
               transitionsBuilder:
                   (context, animation, secondaryAnimation, child) {
-                return FadeTransition(opacity: animation, child: child);
-              },
+                    return FadeTransition(opacity: animation, child: child);
+                  },
             ),
           );
         },

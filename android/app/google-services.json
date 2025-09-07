@@ -7,12 +7,25 @@
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:717498649529:android:034657e4baff6fce13c468",
+        "mobilesdk_app_id": "1:717498649529:android:7bedad080b88a84713c468",
         "android_client_info": {
-          "package_name": "com.plant_analyzer.plant_analyzer"
+          "package_name": "com.plant_doctor.plant_doctor"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "717498649529-n2k6fbgs00l9lo3t3rt1rqg2bg79v2v5.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.plant_doctor.plant_doctor",
+            "certificate_hash": "3507837bad80ee5ab7fbfd6d15811e19013f5a3e"
+          }
+        },
+        {
+          "client_id": "717498649529-118pdhtdedjfrqv7pp8827i68m7bl5hd.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyA4TWS8m_Rm9HPRuMO56ZF5qtMxaFnh_jM"
@@ -20,7 +33,19 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "717498649529-118pdhtdedjfrqv7pp8827i68m7bl5hd.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "717498649529-rhfnlolkfial0q0cac0nniq3v34fmqem.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.plantdoctor.plantdoctor"
+              }
+            }
+          ]
         }
       }
     }

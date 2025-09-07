@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
-import 'package:plant_analyzer/core/utils/app_extensions.dart';
+import 'package:plant_doctor/core/utils/app_extensions.dart';
 import 'package:provider/provider.dart';
 
 import '../../../core/models/detection.dart';

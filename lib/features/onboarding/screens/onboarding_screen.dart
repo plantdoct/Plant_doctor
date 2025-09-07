@@ -137,8 +137,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                 20.verticalSpace,
 
                 // Skip option
-                _buildSkipButton(),
-
+                // _buildSkipButton(),
                 24.verticalSpace,
               ],
             ),
@@ -180,7 +179,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'PlantCare',
+                'Plant Doctor',
                 style: GoogleFonts.inter(
                   fontSize: 24.sp,
                   fontWeight: FontWeight.bold,
@@ -256,9 +255,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                       errorBuilder: (context, error, stackTrace) {
                         return Container(
                           decoration: BoxDecoration(
-                            gradient: LinearGradient(
-                              colors: page.gradient,
-                            ),
+                            gradient: LinearGradient(colors: page.gradient),
                           ),
                           child: Center(
                             child: Icon(
@@ -283,8 +280,10 @@ class _OnboardingScreenState extends State<OnboardingScreen>
               children: [
                 // Subtitle badge
                 Container(
-                  padding:
-                      EdgeInsets.symmetric(horizontal: 16.w, vertical: 6.h),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 16.w,
+                    vertical: 4.h,
+                  ),
                   decoration: BoxDecoration(
                     color: page.gradient[0].withOpacity(0.1),
                     borderRadius: BorderRadius.circular(20.r),
@@ -296,7 +295,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                   child: Text(
                     page.subtitle,
                     style: GoogleFonts.inter(
-                      fontSize: 12.sp,
+                      fontSize: 10.sp,
                       fontWeight: FontWeight.w600,
                       color: page.gradient[0],
                       letterSpacing: 0.5,
@@ -311,7 +310,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                   page.title,
                   textAlign: TextAlign.center,
                   style: GoogleFonts.inter(
-                    fontSize: 32.sp,
+                    fontSize: 28.sp,
                     fontWeight: FontWeight.bold,
                     color: AppColors.darkGreen,
                     height: 1.1,
@@ -326,7 +325,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                   page.description,
                   textAlign: TextAlign.center,
                   style: GoogleFonts.inter(
-                    fontSize: 16.sp,
+                    fontSize: 14.sp,
                     fontWeight: FontWeight.w400,
                     color: AppColors.darkGrey,
                     height: 1.6,
@@ -370,7 +369,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
           // Create Account Button
           Container(
             width: double.infinity,
-            height: 56.h,
+            height: 50.h,
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 colors: [AppColors.primaryGreen, AppColors.lightGreen],
@@ -407,12 +406,12 @@ class _OnboardingScreenState extends State<OnboardingScreen>
             ),
           ),
 
-          16.verticalSpace,
+          10.verticalSpace,
 
           // Sign In Button
           Container(
             width: double.infinity,
-            height: 56.h,
+            height: 50.h,
             decoration: BoxDecoration(
               color: AppColors.white,
               borderRadius: BorderRadius.circular(16.r),

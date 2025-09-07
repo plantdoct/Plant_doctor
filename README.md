@@ -1,4 +1,4 @@
-# plant_analyzer
+# plant_doctor
 
 A new Flutter project.
 

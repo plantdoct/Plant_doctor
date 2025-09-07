@@ -152,8 +152,10 @@ class _DashboardScreenState extends State<DashboardScreen>
                       ),
                       IconButton(
                         onPressed: () {
-                          Provider.of<AuthProvider>(context, listen: false)
-                              .signOut();
+                          Provider.of<AuthProvider>(
+                            context,
+                            listen: false,
+                          ).signOut();
                         },
                         icon: Container(
                           padding: EdgeInsets.all(8.r),
@@ -197,27 +199,40 @@ class _DashboardScreenState extends State<DashboardScreen>
 
   Widget _buildQuickStats() {
     return Consumer<DetectionProvider>(
-        builder: (context, detectionProvider, child) {
-      final detections = detectionProvider.detections;
-      final healthyCount = detections.where((d) => d.isHealthy).length;
-      final needsAttentionCount = detections.length - healthyCount;
+      builder: (context, detectionProvider, child) {
+        final detections = detectionProvider.detections;
+        final healthyCount = detections.where((d) => d.isHealthy).length;
+        final needsAttentionCount = detections.length - healthyCount;
 
-      return Row(
-        children: [
-          Expanded(
-              child: _buildStatCard(detections.length.toString(),
-                  'Plants\nScanned', AppColors.primaryGreen)),
-          12.horizontalSpace,
-          Expanded(
-              child: _buildStatCard(healthyCount.toString(), 'Healthy\nPlants',
-                  AppColors.success)),
-          12.horizontalSpace,
-          Expanded(
-              child: _buildStatCard(needsAttentionCount.toString(),
-                  'Need\nAttention', AppColors.warning)),
-        ],
-      );
-    });
+        return Row(
+          children: [
+            Expanded(
+              child: _buildStatCard(
+                detections.length.toString(),
+                'Plants\nScanned',
+                AppColors.primaryGreen,
+              ),
+            ),
+            12.horizontalSpace,
+            Expanded(
+              child: _buildStatCard(
+                healthyCount.toString(),
+                'Healthy\nPlants',
+                AppColors.success,
+              ),
+            ),
+            12.horizontalSpace,
+            Expanded(
+              child: _buildStatCard(
+                needsAttentionCount.toString(),
+                'Need\nAttention',
+                AppColors.warning,
+              ),
+            ),
+          ],
+        );
+      },
+    );
   }
 
   Widget _buildStatCard(String value, String label, Color color) {
@@ -272,10 +287,7 @@ class _DashboardScreenState extends State<DashboardScreen>
                 gradient: LinearGradient(
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
-                  colors: [
-                    AppColors.primaryGreen,
-                    AppColors.lightGreen,
-                  ],
+                  colors: [AppColors.primaryGreen, AppColors.lightGreen],
                 ),
                 borderRadius: BorderRadius.circular(24.r),
                 boxShadow: [
@@ -362,8 +374,10 @@ class _DashboardScreenState extends State<DashboardScreen>
   }
 
   void _handleDetection(BuildContext context, ImageSource source) async {
-    final detectionProvider =
-        Provider.of<DetectionProvider>(context, listen: false);
+    final detectionProvider = Provider.of<DetectionProvider>(
+      context,
+      listen: false,
+    );
     final success = await detectionProvider.performDetection(source);
 
     if (success) {
@@ -403,11 +417,7 @@ class _DashboardScreenState extends State<DashboardScreen>
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(
-                icon,
-                size: 20.sp,
-                color: AppColors.primaryGreen,
-              ),
+              Icon(icon, size: 20.sp, color: AppColors.primaryGreen),
               8.horizontalSpace,
               Text(
                 label,
@@ -433,8 +443,11 @@ class _DashboardScreenState extends State<DashboardScreen>
           return Center(
             child: Column(
               children: [
-                Icon(Icons.image_search_rounded,
-                    size: 40.sp, color: AppColors.mediumGrey),
+                Icon(
+                  Icons.image_search_rounded,
+                  size: 40.sp,
+                  color: AppColors.mediumGrey,
+                ),
                 8.verticalSpace,
                 Text(
                   'No detections yet. Scan a plant to begin!',
@@ -464,7 +477,8 @@ class _DashboardScreenState extends State<DashboardScreen>
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                          builder: (_) => const AllDetectionsScreen()),
+                        builder: (_) => const AllDetectionsScreen(),
+                      ),
                     );
                   },
                   child: Text(
@@ -569,10 +583,11 @@ class _DashboardScreenState extends State<DashboardScreen>
             Container(
               padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
               decoration: BoxDecoration(
-                color: (detection.isHealthy
-                        ? AppColors.success
-                        : AppColors.warning)
-                    .withOpacity(0.1),
+                color:
+                    (detection.isHealthy
+                            ? AppColors.success
+                            : AppColors.warning)
+                        .withOpacity(0.1),
                 borderRadius: BorderRadius.circular(8.r),
               ),
               child: Text(
@@ -599,7 +614,7 @@ class _DashboardScreenState extends State<DashboardScreen>
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Plant Care Tips',
+          'Plant Doctor Tips',
           style: GoogleFonts.inter(
             fontSize: 18.sp,
             fontWeight: FontWeight.bold,
@@ -625,7 +640,11 @@ class _DashboardScreenState extends State<DashboardScreen>
   }
 
   Widget _buildTipCard(
-      String title, String description, IconData icon, Color color) {
+    String title,
+    String description,
+    IconData icon,
+    Color color,
+  ) {
     return Container(
       padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
@@ -647,11 +666,7 @@ class _DashboardScreenState extends State<DashboardScreen>
               color: color.withOpacity(0.1),
               borderRadius: BorderRadius.circular(12.r),
             ),
-            child: Icon(
-              icon,
-              size: 24.sp,
-              color: color,
-            ),
+            child: Icon(icon, size: 24.sp, color: color),
           ),
           16.horizontalSpace,
           Expanded(

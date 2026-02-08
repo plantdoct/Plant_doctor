@@ -14,6 +14,14 @@
       },
       "oauth_client": [
         {
+          "client_id": "717498649529-4fi8e4bt4brljlgfdr0fbqepbkv49e8t.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.plant_doctor.plant_doctor",
+            "certificate_hash": "99f8b9c3fe39f4da5d9e7fd6035eda96640891a5"
+          }
+        },
+        {
           "client_id": "717498649529-n2k6fbgs00l9lo3t3rt1rqg2bg79v2v5.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
